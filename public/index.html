@@ -1,0 +1,89 @@
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1" />
+<title>Нечто — онлайн</title>
+<link rel="stylesheet" href="/css/styles.css" />
+
+<div id="app">
+  <!-- ============ ЛЕНДИНГ ============ -->
+  <section id="screen-landing" class="screen">
+    <div class="brand">
+      <h1>НЕ<span class="blood">Ч</span>ТО</h1>
+      <p>Антарктическая станция · кто-то из вас уже не человек</p>
+    </div>
+
+    <div class="stack">
+      <div class="card-panel">
+        <label class="fld" for="name-input">Ваше имя</label>
+        <input type="text" id="name-input" maxlength="24" placeholder="Полярник" autocomplete="off" />
+        <div style="height:14px"></div>
+        <button class="btn-primary" id="btn-create" style="width:100%">Создать комнату</button>
+        <div class="sep" style="margin:14px 0">— или —</div>
+        <label class="fld" for="code-input">Код комнаты</label>
+        <div class="row">
+          <input type="text" id="code-input" maxlength="6" placeholder="ABC123" style="text-transform:uppercase" />
+          <button class="btn-ghost" id="btn-join" style="flex:0 0 auto">Войти</button>
+        </div>
+      </div>
+      <p class="foot-note">
+        Создайте комнату и отправьте друзьям уникальную ссылку. Нужно от 4 до 12 игроков.
+        Люди должны вычислить и сжечь Нечто — а Нечто хочет заразить всех.
+      </p>
+    </div>
+  </section>
+
+  <!-- ============ ЛОББИ ============ -->
+  <section id="screen-lobby" class="screen hidden">
+    <div class="brand" style="margin-top:4vh"><h1 style="font-size:clamp(34px,8vw,72px)">Лобби</h1></div>
+    <div class="stack">
+      <div class="card-panel code-box">
+        <div class="fld">Код комнаты</div>
+        <div class="code" id="lobby-code">— — —</div>
+        <div class="link-row">
+          <input type="text" id="lobby-link" readonly />
+          <button class="btn-ice" id="btn-copy" style="flex:0 0 auto">Копировать</button>
+        </div>
+      </div>
+
+      <div class="card-panel">
+        <div class="fld">Игроки на станции</div>
+        <ul class="players-list" id="lobby-players"></ul>
+        <div style="height:16px"></div>
+        <button class="btn-primary" id="btn-start" style="width:100%">Начать игру</button>
+        <p class="foot-note" id="lobby-hint"></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ ИГРА ============ -->
+  <section id="screen-game" class="screen hidden">
+    <div class="topbar">
+      <span class="tcode" id="game-code"></span>
+      <span class="pill" id="game-deck"></span>
+      <span class="pill" id="game-dir"></span>
+      <span style="margin-left:auto" class="role-badge" id="game-role"></span>
+    </div>
+
+    <div class="table-wrap">
+      <div class="table-felt"></div>
+      <div class="table-center" id="table-center"></div>
+      <div id="seats"></div>
+    </div>
+
+    <div class="hand-area">
+      <div class="instruction" id="instruction"></div>
+      <div class="action-tray" id="action-tray"></div>
+      <div class="hand" id="hand"></div>
+    </div>
+  </section>
+</div>
+
+<div class="log-box hidden" id="log-box">
+  <h4>Журнал станции</h4>
+  <div id="log-entries"></div>
+</div>
+
+<div id="modal-root"></div>
+<div id="toasts"></div>
+
+<script src="/socket.io/socket.io.js"></script>
+<script src="/js/client.js"></script>

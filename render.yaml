@@ -1,0 +1,16 @@
+# Render Blueprint — разворачивает «Нечто» одним кликом.
+# Как использовать: залейте репозиторий на GitHub → на render.com
+# New → Blueprint → выберите репозиторий. Render прочитает этот файл сам.
+services:
+  - type: web
+    name: nechto-online
+    runtime: node
+    plan: free            # бесплатный тариф (засыпает после ~15 мин простоя)
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /
+    autoDeploy: true       # авто-деплой при пуше в основную ветку
+    envVars:
+      - key: NODE_VERSION
+        value: 22.11.0
+      # PORT Render задаёт автоматически — сервер читает process.env.PORT

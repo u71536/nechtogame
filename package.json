@@ -1,0 +1,22 @@
+{
+  "name": "nechto-online",
+  "version": "1.0.0",
+  "description": "Онлайн-версия карточной игры «Нечто» (The Thing) — играйте компанией по уникальной ссылке.",
+  "type": "module",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "express": "^4.19.2",
+    "nanoid": "^5.0.7",
+    "socket.io": "^4.7.5"
+  },
+  "devDependencies": {
+    "socket.io-client": "^4.8.3"
+  }
+}
